@@ -1,7 +1,9 @@
-# Netlify build settings. Next.js is detected and served by Netlify's Next.js runtime.
 [build]
   command = "npm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
