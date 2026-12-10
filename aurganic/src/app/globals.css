@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand tokens. Keep in step with src/config/brand.ts. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #10343a;
+  --muted: #5b6f72;
+  --line: #e4e2de;
+  --accent: #0f6e73;
+  --accent-ink: #ffffff;
+  --tint: #f6f3f0;
+  --warm: #fdeee3;
+  --warm-ink: #5c3b00;
+  --u-s: #b7791f;
+  --u-p: #0f6e73;
+  --u-f: #6b7a1f;
+  --u-fr: #b4415e;
+  --u-d: #3d5fa8;
+  --danger: #b4415e;
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+[dir="rtl"] {
+  --font-display: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 0.2s ease both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

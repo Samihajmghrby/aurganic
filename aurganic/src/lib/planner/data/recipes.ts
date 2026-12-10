@@ -1,0 +1,105 @@
+import type { Recipe, Text } from "../types";
+
+export const VEGETABLES: Record<string, Text> = {
+  tomato: { en: "tomato", ar: "بندورة" },
+  cucumber: { en: "cucumber", ar: "خيار" },
+  mint: { en: "fresh mint", ar: "نعناع طازج" },
+  parsley: { en: "parsley", ar: "بقدونس" },
+  lemon: { en: "lemon", ar: "حامض" },
+  garlic: { en: "garlic", ar: "ثوم" },
+  pepper: { en: "bell pepper", ar: "فليفلة حلوة" },
+  onion: { en: "onion", ar: "بصل" },
+  redOnion: { en: "red onion", ar: "بصل أحمر" },
+  spinach: { en: "spinach", ar: "سبانخ" },
+  carrot: { en: "carrot", ar: "جزر" },
+  cherryTomato: { en: "cherry tomatoes", ar: "بندورة كرزية" },
+  lettuce: { en: "lettuce", ar: "خس" },
+  radish: { en: "radish", ar: "فجل" },
+  purslane: { en: "purslane", ar: "بقلة" },
+  greenSalad: { en: "green salad", ar: "سلطة خضراء" },
+  pickles: { en: "pickles", ar: "كبيس" },
+  zucchini: { en: "zucchini", ar: "كوسا" },
+  tomatoSauce: { en: "tomato sauce", ar: "صلصة بندورة" },
+  broccoli: { en: "broccoli", ar: "بروكلي" },
+  celery: { en: "celery", ar: "كرفس" },
+  eggplant: { en: "eggplant", ar: "باذنجان" },
+};
+
+export const TAGS: Record<string, Text> = {
+  highProtein: { en: "High protein", ar: "غني بالبروتين" },
+  wholeGrain: { en: "Whole grain", ar: "حبوب كاملة" },
+  lebanese: { en: "Lebanese classic", ar: "طبق لبناني" },
+  highFiber: { en: "High fiber", ar: "غني بالألياف" },
+  lowGi: { en: "Low GI", ar: "مؤشر سكري منخفض" },
+  plantProtein: { en: "Plant protein", ar: "بروتين نباتي" },
+  quick: { en: "Quick", ar: "سريع" },
+  antioxidants: { en: "Antioxidants", ar: "مضادات أكسدة" },
+  calcium: { en: "Calcium", ar: "كالسيوم" },
+  vitaminC: { en: "Vitamin C", ar: "فيتامين C" },
+  seasonal: { en: "Seasonal", ar: "موسمي" },
+  onTheGo: { en: "On the go", ar: "للخارج" },
+  healthyFats: { en: "Healthy fats", ar: "دهون صحية" },
+  noCooking: { en: "No cooking", ar: "بدون طبخ" },
+  omega3: { en: "Omega-3", ar: "أوميغا 3" },
+  takeawaySwap: { en: "Takeaway swap", ar: "بديل الوجبات السريعة" },
+  comfort: { en: "Comfort food", ar: "طبق دافئ" },
+};
+
+const r = (
+  id: string,
+  slot: string,
+  en: string,
+  ar: string,
+  foods: string[],
+  veg: string[],
+  tags: string[],
+  methodEn: string,
+): Recipe => ({
+  id,
+  slot,
+  // Draft: the whole library serves both plans until the dietitian splits it.
+  templates: ["pcos", "ir"],
+  name: { en, ar },
+  foods,
+  veg,
+  tags,
+  // Arabic methods to be written by the dietitian team.
+  method: { en: methodEn, ar: "" },
+});
+
+/** Recipe library, draft for dietitian review. */
+const LIST: Recipe[] = [
+  r("b1", "b", "Eggs on za'atar toast", "بيض على توست بالزعتر", ["wwBread", "egg", "oil"], ["tomato", "cucumber", "mint"], ["highProtein", "wholeGrain"], "Cook the eggs in the olive oil and sprinkle za'atar over the toast."),
+  r("b2", "b", "Labneh & boiled egg plate", "صحن لبنة وبيض مسلوق", ["arabic", "egg", "labneh"], ["cucumber", "tomato"], ["lebanese"], "Serve the labneh with a pinch of dried mint and the eggs halved."),
+  r("b3", "b", "Cinnamon overnight oats", "شوفان منقوع بالقرفة", ["oats", "greekYog", "walnuts"], [], ["highFiber", "lowGi"], "Soak the oats in the yogurt overnight with cinnamon. Top with walnuts in the morning."),
+  r("b4", "b", "Foul medames", "فول مدمس", ["foul", "egg", "oil"], ["tomato", "parsley", "lemon", "garlic"], ["highFiber", "plantProtein"], "Warm the beans with garlic and lemon, finish with the olive oil, serve with a boiled egg."),
+  r("b5", "b", "Shakshuka", "شكشوكة", ["wwBread", "egg", "oil"], ["tomato", "pepper", "onion"], ["highProtein"], "Soften the vegetables in the oil, crack in the eggs and cover until set."),
+  r("b6", "b", "Cottage cheese & avocado wrap", "لفافة جبنة كوتاج وأفوكادو", ["tortilla", "cottage", "avocado"], ["spinach", "tomato"], ["highProtein", "quick"], "Spread the avocado, add cottage cheese and greens, roll up."),
+  r("s1a", "s1", "Apple & ayran", "تفاحة وعيران", ["apple", "ayran"], [], ["lowGi"], "Slice the apple and sprinkle with cinnamon."),
+  r("s1b", "s1", "Berry yogurt bowl", "لبن بالتوت", ["berries", "yogurt"], [], ["antioxidants", "lowGi"], "Top the yogurt with the berries."),
+  r("s1c", "s1", "Pear with cinnamon milk", "إجاصة مع حليب بالقرفة", ["pear", "milk"], [], ["calcium"], "Warm the milk with cinnamon."),
+  r("s1d", "s1", "Orange & mint yogurt", "برتقالة ولبن بالنعناع", ["orange", "yogurt"], [], ["vitaminC"], "Stir chopped mint into the yogurt."),
+  r("s1e", "s1", "Pomegranate yogurt", "لبن بالرمان", ["pom", "yogurt"], [], ["antioxidants"], "Scatter the pomegranate seeds over the yogurt."),
+  r("s1f", "s1", "Fresh figs & ayran", "تين طازج وعيران", ["figs", "ayran"], [], ["seasonal"], "Best in late summer and autumn."),
+  r("s2a", "s2", "Hummus & veggie sticks", "حمص بطحينة مع أصابع خضار", ["hummus", "oil"], ["carrot", "cucumber", "pepper"], ["highFiber"], "Drizzle the oil over the hummus and dip the vegetables."),
+  r("s2b", "s2", "Roasted chickpeas & almonds", "حمص محمّص ولوز", ["roastedChick", "almonds"], [], ["plantProtein", "onTheGo"], "Pack together in a small box."),
+  r("s2c", "s2", "Tahini toast with cinnamon", "توست بالطحينة والقرفة", ["wwBread", "tahini"], [], ["wholeGrain"], "Spread the tahini and dust with cinnamon."),
+  r("s2d", "s2", "Popcorn & pumpkin seeds", "فشار وبزر يقطين", ["popcorn", "pumpkin"], [], ["highFiber"], "Toss the warm popcorn with the seeds and a pinch of salt."),
+  r("s2e", "s2", "Crackers & avocado", "بسكويت مالح مع أفوكادو", ["crackers", "avocado"], ["cherryTomato"], ["healthyFats"], "Top each cracker with avocado and tomato."),
+  r("s2f", "s2", "Sweet potato bites with tahini", "قطع بطاطا حلوة بالطحينة", ["sweetPot", "tahini"], [], ["lowGi"], "Roast cubes and drizzle with tahini thinned with lemon."),
+  r("l1", "l", "Grilled chicken, freekeh & fattoush", "دجاج مشوي مع فريكة وفتوش", ["freekeh", "chicken", "oil"], ["lettuce", "tomato", "cucumber", "radish", "purslane"], ["highFiber", "lebanese"], "Make the fattoush without fried bread; the olive oil goes in the dressing."),
+  r("l2", "l", "Tuna & white bean salad", "سلطة تونة وفاصوليا بيضاء", ["whiteBeans", "tuna", "oil"], ["redOnion", "parsley", "tomato"], ["plantProtein", "noCooking"], "Toss everything with lemon and the olive oil."),
+  r("l3", "l", "Baked fish with tarator & brown rice", "سمك بالفرن مع طراطور وأرز بني", ["brownRice", "whiteFish", "tahini"], ["greenSalad", "lemon"], ["omega3"], "Bake the fish with lemon; mix the tahini with lemon and garlic for the sauce."),
+  r("l4", "l", "Kafta with tabbouleh", "كفتة مع تبولة", ["bulgur", "leanBeef", "oil"], ["parsley", "tomato", "mint", "onion"], ["lebanese"], "Grill the kafta. Make the tabbouleh with the bulgur and the olive oil."),
+  r("l5", "l", "Homemade chicken shawarma wrap", "شاورما دجاج منزلية", ["arabic", "chicken", "tahini"], ["lettuce", "tomato", "pickles"], ["takeawaySwap"], "Marinate the chicken in shawarma spices; use tahini instead of garlic sauce."),
+  r("l6", "l", "Stuffed zucchini (kousa)", "كوسا محشي", ["brownRice", "leanBeef", "oil"], ["zucchini", "tomatoSauce"], ["lebanese"], "Stuff the zucchini with the rice and meat; simmer in tomato sauce."),
+  r("d1", "d", "Salmon, sweet potato & greens", "سلمون مع بطاطا حلوة وخضار", ["sweetPot", "salmon", "oil"], ["spinach", "broccoli"], ["omega3", "lowGi"], "Roast the salmon and sweet potato together; sauté the greens in the oil."),
+  r("d2", "d", "Chicken & freekeh soup", "شوربة دجاج بالفريكة", ["freekeh", "chicken", "oil"], ["carrot", "celery", "onion"], ["highFiber", "comfort"], "Simmer everything in broth until the freekeh is tender."),
+  r("d3", "d", "Herb omelette (ijjeh) & toast", "عجة بالأعشاب مع توست", ["wwBread", "egg", "oil"], ["parsley", "onion", "zucchini"], ["quick", "highProtein"], "Whisk the eggs with the herbs and cook in the oil."),
+  r("d4", "d", "Shish tawook with quinoa salad", "شيش طاووق مع سلطة كينوا", ["quinoa", "chicken", "oil"], ["pepper", "onion", "cucumber"], ["highProtein"], "Grill the skewers; dress the quinoa salad with lemon and the oil."),
+  r("d5", "d", "Shrimp & vegetable pasta", "معكرونة بالقريدس والخضار", ["wwPasta", "shrimp", "oil"], ["zucchini", "cherryTomato", "garlic"], ["wholeGrain"], "Toss the pasta with the shrimp and vegetables sautéed in the oil."),
+  r("d6", "d", "Chicken kafta, roasted veg & bulgur", "كفتة دجاج مع خضار مشوية وبرغل", ["bulgur", "mincedChicken", "tahini"], ["eggplant", "zucchini", "onion"], ["lowGi"], "Roast the vegetables, bake the kafta, serve with tahini sauce."),
+];
+
+export const RECIPES: Record<string, Recipe> = Object.fromEntries(LIST.map((x) => [x.id, x]));
+export const RECIPE_LIST = LIST;
